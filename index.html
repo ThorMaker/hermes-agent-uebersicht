@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent — Übersicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Spline+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#100d08; --bg2:#16120a; --surface:#1b1610; --surface2:#221b12;
+    --ink:#f0eae0; --muted:#a79c87; --faint:#6f6655;
+    --gold:#e3b15a; --gold-bright:#f6cd7c; --gold-deep:#b8893a;
+    --teal:#74b8ac; --line:rgba(227,177,90,.16); --line-strong:rgba(227,177,90,.34);
+    --shadow:0 24px 60px -24px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif; font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative;
+  }
+  /* atmosphere */
+  body::before{ /* warm glow */
+    content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 78% -10%, rgba(227,177,90,.14), transparent 55%),
+      radial-gradient(90% 70% at 12% 8%, rgba(116,184,172,.07), transparent 50%),
+      linear-gradient(180deg,#0e0b07 0%,#100d08 40%,#0c0a06 100%);
+  }
+  .grain::after{ /* film grain */
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.045; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px}
+
+  /* ---- hero ---- */
+  header.hero{padding:120px 0 64px; position:relative}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:14px}
+  .kicker::before{content:''; width:42px; height:1px; background:linear-gradient(90deg,var(--gold),transparent)}
+  h1{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(48px,8.5vw,104px); line-height:.96; letter-spacing:-.02em; margin:26px 0 8px}
+  h1 em{font-style:italic; font-weight:500; color:var(--gold-bright)}
+  .lede{font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(20px,2.6vw,28px); color:var(--ink); max-width:38ch; line-height:1.4; margin-top:18px}
+  .lede b{font-style:normal; font-weight:600; color:var(--gold-bright); background:linear-gradient(transparent 62%, rgba(227,177,90,.18) 62%)}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:36px}
+  .chip{font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.04em; color:var(--ink); border:1px solid var(--line-strong); border-radius:999px; padding:7px 15px; background:rgba(227,177,90,.05)}
+  .chip b{color:var(--gold-bright); font-weight:700}
+  .wing{position:absolute; top:96px; right:6px; width:128px; opacity:.5}
+
+  /* ---- sections ---- */
+  section{padding:54px 0; border-top:1px solid var(--line)}
+  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:34px; flex-wrap:wrap}
+  .sec-num{font-family:'JetBrains Mono',monospace; color:var(--gold-deep); font-size:13px; letter-spacing:.2em}
+  h2{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,4.4vw,44px); letter-spacing:-.015em; line-height:1.05}
+  .sec-sub{color:var(--muted); max-width:60ch; margin-top:6px; font-size:16px}
+  p{color:#ddd5c5}
+  p.body{max-width:64ch}
+  strong{color:var(--gold-bright); font-weight:600}
+  code{font-family:'JetBrains Mono',monospace; font-size:.86em; background:rgba(227,177,90,.1); color:var(--gold-bright); padding:2px 7px; border-radius:5px; border:1px solid var(--line)}
+
+  /* ---- figure / diagrams ---- */
+  figure{margin:8px 0 0}
+  .canvas{border:1px solid var(--line-strong); border-radius:18px; background:
+      radial-gradient(120% 140% at 50% 0%, rgba(227,177,90,.06), transparent 60%), var(--surface);
+      padding:26px 22px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+  .canvas::before{content:''; position:absolute; inset:0;
+      background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+      background-size:34px 34px; opacity:.25; pointer-events:none; mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent)}
+  .canvas svg{display:block; width:100%; height:auto; position:relative}
+  figcaption{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px; letter-spacing:.05em}
+  figcaption b{color:var(--gold)}
+
+  /* svg shared text */
+  .svg-zone{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.18em; fill:var(--gold-deep)}
+  .svg-pill-bg{fill:var(--surface2); stroke:var(--line-strong); stroke-width:1}
+  .svg-pill-bg.out{stroke:rgba(116,184,172,.34)}
+  .svg-pill-tx{font-family:'JetBrains Mono',monospace; font-size:14.5px; fill:var(--ink)}
+  .wire{fill:none; stroke:var(--gold); stroke-width:1.4; opacity:.4; stroke-dasharray:3 7; animation:flow 1s linear infinite}
+  .wire.out{stroke:var(--teal)}
+  @keyframes flow{to{stroke-dashoffset:-10}}
+  @media (prefers-reduced-motion:reduce){.wire{animation:none}}
+
+  /* ---- reason grid ---- */
+  .grid{display:grid; gap:16px}
+  .g7{grid-template-columns:repeat(2,1fr)}
+  .card{border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:22px 22px 24px; position:relative; transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+  .card:hover{transform:translateY(-4px); border-color:var(--line-strong)}
+  .card .n{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold-deep); letter-spacing:.15em}
+  .card h3{font-family:'Fraunces',serif; font-weight:600; font-size:21px; margin:8px 0 7px; color:var(--ink); line-height:1.15}
+  .card p{font-size:15px; color:var(--muted); line-height:1.55}
+
+  /* flywheel layout */
+  .fly-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center}
+  .fly-list{list-style:none; display:flex; flex-direction:column; gap:14px}
+  .fly-list li{display:flex; gap:14px; align-items:flex-start}
+  .fly-list .b{flex:0 0 28px; height:28px; border-radius:50%; border:1px solid var(--gold); color:var(--gold-bright); font-family:'JetBrains Mono',monospace; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .fly-list strong{display:block; color:var(--ink); font-weight:600; font-size:16px}
+  .fly-list span{color:var(--muted); font-size:14.5px}
+  .spin{animation:spin 38s linear infinite; transform-origin:300px 280px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+  /* ---- usecases ---- */
+  .uc{grid-template-columns:repeat(2,1fr)}
+  .uc .card{display:flex; gap:16px; align-items:flex-start}
+  .uc .ic{flex:0 0 38px; color:var(--gold)}
+  .uc h3{margin-top:2px}
+
+  /* ---- scenarios ---- */
+  .scn{display:flex; flex-direction:column; gap:0; border-left:2px solid var(--line-strong); margin-left:8px}
+  .scn li{list-style:none; padding:16px 0 16px 28px; position:relative}
+  .scn li::before{content:''; position:absolute; left:-7px; top:23px; width:11px; height:11px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px var(--bg),0 0 14px var(--gold)}
+  .scn .t{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--gold); letter-spacing:.08em}
+  .scn p{font-size:16px; margin-top:3px; color:#ddd5c5}
+  .scn p b{color:var(--gold-bright); font-weight:600}
+
+  /* ---- modi ---- */
+  .modi{grid-template-columns:repeat(3,1fr)}
+  .modi .card{text-align:left}
+  .modi .big{font-family:'Fraunces',serif; font-size:34px; color:var(--gold); font-style:italic; line-height:1}
+  .modi code{display:inline-block; margin-top:10px}
+
+  /* ---- table ---- */
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--line-strong); border-radius:14px; box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:15px}
+  th,td{padding:14px 16px; text-align:left; border-bottom:1px solid var(--line)}
+  thead th{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:var(--bg2)}
+  thead th.hl{color:var(--gold-bright)}
+  tbody td:first-child{color:var(--muted); font-size:14px}
+  td.hl{background:rgba(227,177,90,.06); color:var(--ink); font-weight:500}
+  td .y{color:var(--gold-bright); font-weight:700}
+  td .n{color:var(--faint)}
+  tr:last-child td{border-bottom:none}
+
+  /* ---- code block ---- */
+  .terminal{border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); background:#0c0a06}
+  .terminal .bar{display:flex; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--bg2)}
+  .terminal .bar i{width:11px; height:11px; border-radius:50%; display:block}
+  .terminal .bar i:nth-child(1){background:#c25b4e}.terminal .bar i:nth-child(2){background:#d8a14a}.terminal .bar i:nth-child(3){background:#6fae5c}
+  .terminal .bar span{margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--faint)}
+  pre{font-family:'JetBrains Mono',monospace; font-size:14.5px; line-height:1.9; padding:20px 22px; color:var(--ink); overflow-x:auto}
+  pre .p{color:var(--gold)} pre .c{color:var(--faint)}
+
+  /* ---- caveat ---- */
+  .note{border:1px solid var(--line-strong); border-left:3px solid var(--gold); border-radius:12px; background:rgba(227,177,90,.05); padding:20px 24px}
+  .note h3{font-family:'Fraunces',serif; font-size:20px; margin-bottom:8px}
+  .note ul{margin-left:18px; color:var(--muted)} .note li{margin:5px 0}
+
+  /* ---- footer ---- */
+  footer{padding:56px 0 80px; border-top:1px solid var(--line)}
+  .src{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:14px}
+  .src a{font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--gold); text-decoration:none; border-bottom:1px solid var(--line-strong); padding-bottom:2px; transition:color .2s}
+  .src a:hover{color:var(--gold-bright)}
+  .foot-meta{color:var(--faint); font-size:13px; margin-top:30px; font-family:'JetBrains Mono',monospace}
+
+  /* reveal */
+  html.js .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  html.js .reveal.in{opacity:1; transform:none}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    header.hero{padding:84px 0 40px}
+    .wing{width:84px; top:70px; opacity:.35}
+    .g7,.uc,.modi,.fly-wrap{grid-template-columns:1fr}
+    section{padding:42px 0}
+  }
+</style>
+</head>
+<body class="grain">
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="wing" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+      <g stroke="var(--gold)" stroke-width="1.4" opacity=".9">
+        <path d="M118 12 C80 10 40 22 8 60" />
+        <path d="M112 24 C82 24 52 34 26 62" opacity=".8"/>
+        <path d="M104 36 C82 38 60 46 40 64" opacity=".65"/>
+        <path d="M94 47 C78 50 62 56 50 66" opacity=".5"/>
+      </g>
+      <circle cx="8" cy="60" r="3.4" fill="var(--gold-bright)"/>
+    </svg>
+    <p class="kicker">Nous Research · Open Source · Python</p>
+    <h1>Hermes&nbsp;<em>Agent</em></h1>
+    <p class="lede">Ein <b>eigener KI-Mitarbeiter</b>, der bei dir zuhause läuft, sich an alles erinnert und dich über die Zeit kennenlernt.</p>
+    <div class="chips">
+      <span class="chip">⭐ <b>~168k</b> Stars</span>
+      <span class="chip">Lizenz <b>MIT</b></span>
+      <span class="chip">Version <b>v0.14.0</b></span>
+      <span class="chip"><b>~wöchentliche</b> Releases</span>
+      <span class="chip"><b>22</b> Chat-Plattformen</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ARCHITEKTUR ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 01</span>
+      <div>
+        <h2>Das mentale Bild</h2>
+        <p class="sec-sub">Drei Schichten: <em>wo</em> du mit ihm redest → das <em>Gehirn</em> (Gedächtnis + ein frei wählbares Modell) → <em>was</em> er konkret tun kann.</p>
+      </div>
+    </div>
+
+    <figure class="reveal">
+      <div class="canvas">
+        <svg viewBox="0 0 1040 560" role="img" aria-label="Architektur-Diagramm von Hermes Agent">
+          <!-- zone headers -->
+          <text class="svg-zone" x="155" y="30" text-anchor="middle">01 · WO DU REDEST</text>
+          <text class="svg-zone" x="520" y="30" text-anchor="middle">02 · WER DENKT</text>
+          <text class="svg-zone" x="885" y="30" text-anchor="middle" style="fill:var(--teal);opacity:.85">03 · WAS ER KANN</text>
+
+          <!-- wires left -->
+          <g>
+            <path class="wire" d="M270,91  C330,91  360,295 400,295"/>
+            <path class="wire" d="M270,159 C330,159 360,295 400,295"/>
+            <path class="wire" d="M270,227 C340,227 365,295 400,295"/>
+            <path class="wire" d="M270,295 L400,295"/>
+            <path class="wire" d="M270,363 C340,363 365,295 400,295"/>
+            <path class="wire" d="M270,431 C330,431 360,295 400,295"/>
+            <path class="wire" d="M270,499 C330,499 360,295 400,295"/>
+          </g>
+          <!-- wires right -->
+          <g>
+            <path class="wire out" d="M640,295 C700,295 720,91  770,91"/>
+            <path class="wire out" d="M640,295 C700,295 720,159 770,159"/>
+            <path class="wire out" d="M640,295 C690,295 705,227 770,227"/>
+            <path class="wire out" d="M640,295 L770,295"/>
+            <path class="wire out" d="M640,295 C690,295 705,363 770,363"/>
+            <path class="wire out" d="M640,295 C700,295 720,431 770,431"/>
+            <path class="wire out" d="M640,295 C700,295 720,499 770,499"/>
+          </g>
+
+          <!-- LEFT pills -->
+          <g>
+            <!-- y tops: 70 138 206 274 342 410 478 ; centers +21 -->
+            <g><rect class="svg-pill-bg" x="40" y="70"  width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="96">Telegram</text><circle cx="270" cy="91" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="138" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="164">Discord</text><circle cx="270" cy="159" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="206" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="232">Slack</text><circle cx="270" cy="227" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="274" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="300">WhatsApp</text><circle cx="270" cy="295" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="342" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="368">Signal</text><circle cx="270" cy="363" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="410" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="436">E-Mail</text><circle cx="270" cy="431" r="3" fill="var(--gold)"/></g>
+            <g><rect class="svg-pill-bg" x="40" y="478" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="62" y="504">Terminal / TUI</text><circle cx="270" cy="499" r="3" fill="var(--gold)"/></g>
+          </g>
+
+          <!-- BRAIN -->
+          <g>
+            <rect x="400" y="150" width="240" height="290" rx="20" fill="url(#bg-brain)" stroke="var(--gold)" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="bg-brain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#251c10"/><stop offset="1" stop-color="#181208"/>
+              </linearGradient>
+            </defs>
+            <text x="520" y="190" text-anchor="middle" style="font-family:'Fraunces',serif;font-weight:600;font-size:27px;fill:var(--gold-bright);letter-spacing:.04em">HERMES</text>
+            <!-- memory core -->
+            <rect x="424" y="208" width="192" height="104" rx="12" fill="rgba(227,177,90,.07)" stroke="var(--line-strong)"/>
+            <text x="520" y="240" text-anchor="middle" style="font-family:'Spline Sans';font-size:15px;font-weight:600;fill:var(--ink)">Persistenter Speicher</text>
+            <text x="520" y="262" text-anchor="middle" style="font-family:'Spline Sans';font-size:14px;fill:var(--muted)">+ selbst-gebaute Skills</text>
+            <text x="520" y="293" text-anchor="middle" style="font-family:'Fraunces',serif;font-style:italic;font-size:15px;fill:var(--gold)">» lernt dich kennen «</text>
+            <!-- model -->
+            <text x="520" y="350" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;fill:var(--gold-deep)">MODELL FREI WÄHLBAR</text>
+            <text x="520" y="372" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:13px;fill:var(--ink)">Claude · GPT · Grok</text>
+            <text x="520" y="392" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:13px;fill:var(--ink)">OpenRouter (200+)</text>
+            <line x1="424" y1="410" x2="616" y2="410" stroke="var(--line)"/>
+            <text x="520" y="428" text-anchor="middle" style="font-family:'Spline Sans';font-style:italic;font-size:12.5px;fill:var(--faint)">läuft auf DEINER Maschine</text>
+          </g>
+
+          <!-- RIGHT pills -->
+          <g>
+            <g><rect class="svg-pill-bg out" x="770" y="70"  width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="96">Web-Suche</text><circle cx="770" cy="91" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="138" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="164">Browser-Automation</text><circle cx="770" cy="159" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="206" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="232">Vision · Bild · Video</text><circle cx="770" cy="227" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="274" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="300">Code schreiben · LSP</text><circle cx="770" cy="295" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="342" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="368">Computer-Use</text><circle cx="770" cy="363" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="410" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="436">Cron · Watcher</text><circle cx="770" cy="431" r="3" fill="var(--teal)"/></g>
+            <g><rect class="svg-pill-bg out" x="770" y="478" width="230" height="42" rx="9"/><text class="svg-pill-tx" x="792" y="504">100+ Skills</text><circle cx="770" cy="499" r="3" fill="var(--teal)"/></g>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Inputs konvergieren ins <b>Gehirn</b> · ein Modell deiner Wahl denkt · Fähigkeiten fließen wieder heraus</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WARUM JEDER ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 02</span>
+      <div>
+        <h2>Warum gefühlt <em>jeder</em> es nutzt</h2>
+        <p class="sec-sub">Kein einzelnes Killer-Feature — sondern eine selbstverstärkende Schleife, die einmal angestoßen kaum noch zu stoppen ist.</p>
+      </div>
+    </div>
+
+    <div class="fly-wrap reveal" style="margin-bottom:40px">
+      <figure>
+        <div class="canvas" style="padding:14px">
+          <svg viewBox="0 0 600 560" role="img" aria-label="Hype-Flywheel Diagramm">
+            <defs>
+              <marker id="arw" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--gold)"/>
+              </marker>
+            </defs>
+            <!-- spinning ring -->
+            <g class="spin">
+              <circle cx="300" cy="280" r="170" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="2 12" opacity=".55"/>
+              <!-- clockwise chevrons -->
+              <path d="M455,165 l14,-6 l-3,15" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M300,452 l8,13 l8,-13" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M145,165 l-11,-7 l16,-3" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- center -->
+            <text x="300" y="270" text-anchor="middle" style="font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:26px;fill:var(--gold-bright)">Hype-</text>
+            <text x="300" y="302" text-anchor="middle" style="font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:26px;fill:var(--gold-bright)">Flywheel</text>
+            <!-- nodes (r=170, center 300,280) -->
+            <g>
+              <g><circle cx="300" cy="110" r="27" fill="var(--surface2)" stroke="var(--gold)" stroke-width="1.5"/><text x="300" y="118" text-anchor="middle" style="font-family:'JetBrains Mono';font-size:15px;fill:var(--gold-bright)">1</text></g>
+              <g><circle cx="462" cy="227" r="27" fill="var(--surface2)" stroke="var(--gold)" stroke-width="1.5"/><text x="462" y="235" text-anchor="middle" style="font-family:'JetBrains Mono';font-size:15px;fill:var(--gold-bright)">2</text></g>
+              <g><circle cx="400" cy="418" r="27" fill="var(--surface2)" stroke="var(--gold)" stroke-width="1.5"/><text x="400" y="426" text-anchor="middle" style="font-family:'JetBrains Mono';font-size:15px;fill:var(--gold-bright)">3</text></g>
+              <g><circle cx="200" cy="418" r="27" fill="var(--surface2)" stroke="var(--gold)" stroke-width="1.5"/><text x="200" y="426" text-anchor="middle" style="font-family:'JetBrains Mono';font-size:15px;fill:var(--gold-bright)">4</text></g>
+              <g><circle cx="138" cy="227" r="27" fill="var(--surface2)" stroke="var(--gold)" stroke-width="1.5"/><text x="138" y="235" text-anchor="middle" style="font-family:'JetBrains Mono';font-size:15px;fill:var(--gold-bright)">5</text></g>
+            </g>
+          </svg>
+        </div>
+      </figure>
+      <ol class="fly-list">
+        <li><span class="b">1</span><div><strong>Billig zu testen</strong><span><code>pip install hermes-agent</code> — in 2 Minuten läuft's, kein Repo-Clone.</span></div></li>
+        <li><span class="b">2</span><div><strong>Riesige, laute Community</strong><span>Nous ist auf X/Twitter sehr präsent — jeder testet, jeder postet.</span></div></li>
+        <li><span class="b">3</span><div><strong>Mehr Skills &amp; Features</strong><span>Hunderte Contributor pro Release, Skills-Hub wächst täglich.</span></div></li>
+        <li><span class="b">4</span><div><strong>Wird täglich nützlicher</strong><span>Lern-Loop + neue Tools → der Agent kann immer mehr.</span></div></li>
+        <li><span class="b">5</span><div><strong>Mehr Nutzer &amp; Hype</strong><span>… die wieder neue Skills bauen. Zurück zu Schritt&nbsp;1.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="grid g7">
+      <div class="card reveal"><span class="n">01 — BESITZ</span><h3>Self-hosted &amp; Open Source</h3><p>Läuft auf deiner Maschine, MIT-Lizenz. Daten bleiben bei dir, kein Vendor-Lock-in, voll anpassbar.</p></div>
+      <div class="card reveal"><span class="n">02 — KOSTEN</span><h3>Model-agnostisch</h3><p>Nutze dein <em>bestehendes</em> Abo — Claude, GPT, Grok, OpenRouter. Kein neues Abo, keine neue Rechnung.</p></div>
+      <div class="card reveal"><span class="n">03 — USP</span><h3>Lernt dauerhaft</h3><p>Der einzige Mainstream-Agent mit echtem Memory- &amp; Skill-Lern-Loop. Wird mit jedem Tag persönlicher.</p></div>
+      <div class="card reveal"><span class="n">04 — REICHWEITE</span><h3>Überall erreichbar</h3><p>22 Plattformen. Der Agent lebt da, wo du ohnehin schon chattest — Telegram, Discord, Slack …</p></div>
+      <div class="card reveal"><span class="n">05 — TEMPO</span><h3>Brutaler Release-Takt</h3><p>~wöchentliche Releases. Features kommen schneller rein, als man gucken kann.</p></div>
+      <div class="card reveal"><span class="n">06 — GELD SPAREN</span><h3>„Ein Abo, alle Tools“</h3><p><code>hermes proxy</code> macht aus deinem Abo ein OpenAI-Endpoint für Aider, Cline &amp; Codex.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WOFÜR GUT ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 03</span>
+      <div><h2>Wofür es gut ist</h2></div>
+    </div>
+    <div class="grid uc">
+      <div class="card reveal"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/><path d="M4 4h2M4 20h6" stroke-linecap="round"/></svg></span><div><h3>Autonomes Coding</h3><p>Parallele Subagents, Multi-Agent-Kanban, <code>/goal</code> hält ihn aufs Ziel (Ralph-Loop), Sandbox in Docker/SSH/Modal.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2" stroke-linecap="round"/></svg></span><div><h3>Persönlicher Assistent</h3><p>Vom Handy via Telegram: Recherche, Browser bedienen, Bilder/Videos generieren, vorlesen lassen.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span><div><h3>Automatisierung</h3><p>Zeitgesteuerte Jobs in natürlicher Sprache: tägliches Briefing, Backups, RSS-/GitHub-Watcher.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5" stroke-linecap="round"/></svg></span><div><h3>Recherche &amp; OSINT</h3><p>Web-Suche, OSINT-Skills, X-/Twitter-Suche (<code>x_search</code>), API-Testing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SZENARIEN ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 04</span>
+      <div><h2>„Stell dir vor …“</h2><p class="sec-sub">Ein typischer Tag mit Hermes als Dauer-Agent.</p></div>
+    </div>
+    <ul class="scn reveal">
+      <li><div class="t">08:00 · MORGENS</div><p>Auf deinem Telegram liegt ein <b>Briefing</b> — wichtige Mails, Kalender heute, neue Releases deiner Dependencies. Hat er nachts selbst zusammengestellt.</p></li>
+      <li><div class="t">UNTERWEGS</div><p>Du tippst ins Telegram <b>„bau Feature Y und mach einen PR“</b> — er arbeitet im Sandbox-Container und meldet sich, wenn fertig.</p></li>
+      <li><div class="t">WATCHER</div><p>Ein Repo-Watcher <b>pingt dich</b>, sobald eine Lib, die du nutzt, ein Security-Update raushaut.</p></li>
+      <li><div class="t">SPARMODUS</div><p><code>hermes proxy</code> läuft im Hintergrund — dein Abo treibt jetzt <b>auch Aider und Cline</b>, ohne extra API-Key.</p></li>
+      <li><div class="t">NACH 3 WOCHEN</div><p>Er kennt deinen Stack, deine Vorlieben, deine wiederkehrenden Aufgaben — und <b>fragt seltener nach</b>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODI ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 05</span>
+      <div><h2>Drei Wege, es zu nutzen</h2></div>
+    </div>
+    <div class="grid modi">
+      <div class="card reveal"><div class="big">I</div><h3 style="font-family:'Fraunces';font-size:21px;margin:10px 0 6px">TUI</h3><p style="color:var(--muted);font-size:15px">Im Terminal — wie ein agentic Coding-Tool (Claude-Code-Genre).</p><code>hermes</code></div>
+      <div class="card reveal"><div class="big">II</div><h3 style="font-family:'Fraunces';font-size:21px;margin:10px 0 6px">Gateway</h3><p style="color:var(--muted);font-size:15px">Läuft als Dienst, du chattest vom Handy. Der Alltags-Modus.</p><code>Telegram · Discord · …</code></div>
+      <div class="card reveal"><div class="big">III</div><h3 style="font-family:'Fraunces';font-size:21px;margin:10px 0 6px">Proxy</h3><p style="color:var(--muted);font-size:15px">OpenAI-kompatibles Endpoint für deine anderen Tools.</p><code>hermes proxy</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERGLEICH ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 06</span>
+      <div><h2>Im Vergleich</h2></div>
+    </div>
+    <div class="tbl-scroll reveal">
+      <table>
+        <thead><tr><th></th><th class="hl">Hermes Agent</th><th>Claude Code</th><th>n8n / Zapier</th><th>AutoGPT-Stil</th></tr></thead>
+        <tbody>
+          <tr><td>Läuft wo?</td><td class="hl">Dein Server</td><td>Dein Terminal</td><td>Cloud / Self-host</td><td>Lokal</td></tr>
+          <tr><td>Gedächtnis über Sessions</td><td class="hl"><span class="y">✔</span> lernt dich</td><td>begrenzt</td><td><span class="n">✘</span> Workflows</td><td>schwach</td></tr>
+          <tr><td>Multi-Plattform-Chat</td><td class="hl"><span class="y">✔</span> 22</td><td><span class="n">✘</span></td><td>teilweise</td><td><span class="n">✘</span></td></tr>
+          <tr><td>Modell frei wählbar</td><td class="hl"><span class="y">✔</span></td><td>Claude</td><td>je nach Node</td><td><span class="y">✔</span></td></tr>
+          <tr><td>Coding-Stärke</td><td class="hl"><span class="y">✔</span></td><td><span class="y">✔✔</span></td><td><span class="n">✘</span></td><td>mittel</td></tr>
+          <tr><td>Typische Nutzung</td><td class="hl">persönlicher Dauer-Agent</td><td>fokussiert im Repo</td><td>starre Automations</td><td>Experiment</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="body reveal" style="margin-top:22px"><strong>Fazit:</strong> Claude Code = scharfes Werkzeug fürs Repo. Hermes = persistenter, multi-plattform, selbst-hostender Dauer-Agent, der dich kennt. Sie ergänzen sich gut — der Proxy-Trick verbindet beide aus <em>einem</em> Abo.</p>
+  </div>
+</section>
+
+<!-- ============ SCHNELLSTART ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 07</span>
+      <div><h2>Schnellstart <span style="font-family:'JetBrains Mono';font-size:15px;color:var(--muted)">~10&nbsp;Min</span></h2></div>
+    </div>
+    <div class="terminal reveal">
+      <div class="bar"><i></i><i></i><i></i><span>zsh — ~/development</span></div>
+<pre><span class="p">$</span> pip install hermes-agent
+<span class="p">$</span> hermes setup        <span class="c"># Provider + Keys wählen</span>
+<span class="p">$</span> hermes              <span class="c"># TUI starten</span>
+<span class="c"># Für Handy-Zugriff danach Gateway + Telegram-Bot konfigurieren.</span></pre>
+    </div>
+
+    <div class="note reveal" style="margin-top:28px">
+      <h3>⚠ Caveats</h3>
+      <ul>
+        <li>Junges, sehr aktives Projekt (öffentlich seit Anfang 2026, ~wöchentliche Releases) → in Produktion <strong>Version pinnen</strong>.</li>
+        <li>Self-hosted heißt: du bist für Sicherheit, Sandbox und Keys selbst verantwortlich.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="kicker">Quellen</p>
+    <div class="src">
+      <a href="https://github.com/nousresearch/hermes-agent">GitHub Repo</a>
+      <a href="https://hermes-agent.nousresearch.com/">Offizielle Seite</a>
+      <a href="https://hermes-agent.nousresearch.com/docs/">Dokumentation</a>
+      <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.5.16">Release v0.14.0</a>
+    </div>
+    <p class="foot-meta">Zusammengestellt am 2026-05-26 · Stand v0.14.0</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i%6*40)+'ms'; io.observe(el); });
+</script>
+</body>
+</html>
